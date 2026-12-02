@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { effectScope, nextTick } from 'vue'
+import { effectScope, nextTick, shallowRef } from 'vue'
 import { LOOP_OFFSET_PROPERTY, useInfiniteLoop } from '~/composables/use-infinite-loop'
 
 const SET_WIDTH = 600
@@ -35,7 +35,7 @@ describe('useInfiniteLoop', () => {
     })
 
     function setup(options: Parameters<typeof useInfiniteLoop>[2] = {}) {
-        return scope.run(() => useInfiniteLoop(root, track, options))!
+        return scope.run(() => useInfiniteLoop(shallowRef(root), shallowRef(track), options))!
     }
 
     it('renders enough copies to cover the viewport, within a bound', () => {

@@ -7,8 +7,8 @@ const items = [{ id: 'a', name: 'Alpha' }, { id: 'b', name: 'Beta' }]
 
 async function mountCarousel() {
     return mountSuspended(VLoopCarousel, {
-        props: { items, itemKey: (item: typeof items[number]) => item.id, label: 'Projects' },
-        slots: { item: ({ item, index }: { item: typeof items[number], index: number }) => h('span', { 'data-slot': index }, item.name) },
+        props: { items, itemKey: (item: unknown) => (item as typeof items[number]).id, label: 'Projects' },
+        slots: { item: ({ item, index }: { item: unknown, index: number }) => h('span', { 'data-slot': index }, (item as typeof items[number]).name) },
     })
 }
 

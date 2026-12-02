@@ -1,4 +1,4 @@
-import type { MaybeRefOrGetter } from 'vue'
+import type { MaybeRefOrGetter, Ref } from 'vue'
 import { copiesNeeded, wrapOffset } from '~/utils/scroll/loop'
 
 export interface InfiniteLoopOptions {
@@ -20,8 +20,8 @@ export const LOOP_OFFSET_PROPERTY = '--v-loop-offset'
  * Headless: the component renders the copies and applies the offset (see `LOOP_OFFSET_PROPERTY`).
  */
 export function useInfiniteLoop(
-    root: MaybeRefOrGetter<HTMLElement | null | undefined>,
-    track: MaybeRefOrGetter<HTMLElement | null | undefined>,
+    root: Readonly<Ref<HTMLElement | null | undefined>>,
+    track: Readonly<Ref<HTMLElement | null | undefined>>,
     options: InfiniteLoopOptions = {},
 ) {
     const { speed = 30 } = options
