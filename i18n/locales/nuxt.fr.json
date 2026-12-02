@@ -19,5 +19,7 @@
   "media.play_background": "Lire la vidéo d'arrière-plan",
   "media.pause_background": "Mettre en pause la vidéo d'arrière-plan",
   "media.play_title": "Lire la vidéo : {title}",
-  "media.copyright": "© {copyright}"
+  "media.copyright": "© {copyright}",
+  "loop_carousel.pause": "Mettre en pause le défilement",
+  "loop_carousel.play": "Reprendre le défilement"
 }

@@ -19,5 +19,7 @@
   "media.play_background": "Play the background video",
   "media.pause_background": "Pause the background video",
   "media.play_title": "Play the video: {title}",
-  "media.copyright": "© {copyright}"
+  "media.copyright": "© {copyright}",
+  "loop_carousel.pause": "Pause the scrolling",
+  "loop_carousel.play": "Resume the scrolling"
 }
