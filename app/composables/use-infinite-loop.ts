@@ -96,5 +96,5 @@ export function useInfiniteLoop(
         move(view.left + view.width / 2 - (item.left + item.width / 2))
     })
 
-    return { copyCount, userPaused, isAutoScrolling, isDragging }
+    return { copyCount, userPaused, isAutoScrolling, isDragging, measure }
 }

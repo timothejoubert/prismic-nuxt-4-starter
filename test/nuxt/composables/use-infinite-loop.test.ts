@@ -45,11 +45,11 @@ describe('useInfiniteLoop', () => {
 
     it('does not run away when the measured width grows with the copies', async () => {
         // Regression: the container grew with the track, so the copy count never settled
-        const { copyCount } = setup()
+        const { copyCount, measure } = setup()
         for (let i = 0; i < 50; i++) {
             stubWidth(root, 'clientWidth', copyCount.value * SET_WIDTH)
             stubWidth(track, 'scrollWidth', copyCount.value * SET_WIDTH)
-            window.dispatchEvent(new Event('resize'))
+            measure()
             await nextTick()
         }
         expect(copyCount.value).toBeLessThanOrEqual(20)
