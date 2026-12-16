@@ -10,6 +10,10 @@ starter on top of the conventions in `../home/docs/`.
   the next site starts with it.
 - Debugging Prismic, rendering, deploy or a11y: check
   `../home/docs/learnings.md` first; add an entry there when a fix cost time.
+- Baseline target: Widely available. A newer feature needs a fallback or
+  progressive enhancement (see "Platform first" in
+  `../home/docs/front-conventions.md`). Change this line per site if its
+  target differs.
 
 ## Checking a change
 
