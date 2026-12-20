@@ -23,7 +23,6 @@
 ### Comportements globaux
 - Menu mobile : ouverture/fermeture, fermeture au changement de route, scroll lock.
 - Transitions de page (`pageTransition` ou View Transitions API) avec `prefers-reduced-motion`.
-- Annonce du changement de route aux lecteurs d'écran + focus sur le `h1` (RGAA).
 - Consentement cookies / analytics (RGPD), ou analytics sans cookie (Plausible).
 - Sélecteur de langue branché sur `@nuxtjs/i18n` et `use-prismic-locale`.
 - Indicateur visible du mode preview Prismic.
