@@ -11,7 +11,10 @@ export function usePrismicFetchDocument<Type extends PrismicDocumentType = Prism
 
     const route = useRoute()
     const routeUid = uidOverride || route.params?.uid || ''
-    const uid = Array.isArray(routeUid) ? routeUid.at(-1) : routeUid // get the last uid when route has subPage
+    // A single type (settings, menu) is the same document on every route: keyed without the route's uid,
+    // it is fetched once instead of once per dynamic page
+    const isDynamic = !!prismicDocument && isDynamicDocument(prismicDocument)
+    const uid = isDynamic ? (Array.isArray(routeUid) ? routeUid.at(-1) : routeUid) : undefined // last uid of a subpage
 
     const { documentId, isPreview } = usePrismicPreviewRoute()
 
@@ -26,7 +29,7 @@ export function usePrismicFetchDocument<Type extends PrismicDocumentType = Prism
             if (isPreview.value && documentId.value) {
                 return await prismicClient.getByID(documentId.value, prismicFetchOptions)
             }
-            if (uid && prismicDocument && isDynamicDocument(prismicDocument)) {
+            if (uid && prismicDocument) {
                 // @ts-expect-error - prismicDocument is a generic string, getByUID expects a narrower literal type
                 return await prismicClient.getByUID(prismicDocument, uid, prismicFetchOptions)
             }
