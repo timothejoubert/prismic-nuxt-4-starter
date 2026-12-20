@@ -7,20 +7,22 @@ const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SET
 
 <template>
     <footer
+        :id="SKIP_LINKS.footer.elementId"
         role="contentinfo"
         :class="$style.root"
         class="grid-container"
-        :id="SKIP_LINKS.footer.elementId"
     >
-        <p :class="$style.year">© {{ new Date().getFullYear() }}</p>
+        <p :class="$style.year">
+            © {{ new Date().getFullYear() }}
+        </p>
         <template
             v-if="settings?.data?.credit"
         >
             <VPrismicLink
                 v-for="(credit, index) in settings?.data?.credit"
-                :to="credit?.url"
-                :class="$style.credits"
                 :key="credit.text ?? index"
+                :to="credit"
+                :class="$style.credits"
                 :label="credit.text ?? ''"
             />
         </template>

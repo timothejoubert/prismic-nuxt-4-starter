@@ -6,7 +6,10 @@ const links = computed(() => data.value?.data.links || [])
 </script>
 
 <template>
-    <nav :aria-label="$t('main_nav')" role="navigation">
+    <nav
+        :aria-label="$t('main_nav')"
+        role="navigation"
+    >
         <ul
             v-if="links?.length"
             :class="$style.list"
