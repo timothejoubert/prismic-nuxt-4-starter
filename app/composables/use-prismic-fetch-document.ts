@@ -17,15 +17,11 @@ export function usePrismicFetchDocument<Type extends PrismicDocumentType = Prism
 
     const dataKey = `page-${prismicDocument}-${uid || documentId.value || 'single-document'}`
 
-    const prismicClient = usePrismic().client
-    const { fetchLocaleOption } = useLocale()
-
-    const prismicFetchOptions = {
-        ...fetchLocaleOption.value,
-        brokenRoute: '/404',
-    }
+    const { client: prismicClient, fetchOptions } = usePrismicRequest()
 
     return useAsyncData<ExtractPrismicDocument<Type> | undefined>(dataKey, async () => {
+        const prismicFetchOptions = fetchOptions.value
+
         try {
             if (isPreview.value && documentId.value) {
                 return await prismicClient.getByID(documentId.value, prismicFetchOptions)
@@ -47,7 +43,7 @@ export function usePrismicFetchDocument<Type extends PrismicDocumentType = Prism
             throw e
         }
     }, {
-        getCachedData: (key, nuxtApp) => nuxtApp.static.data?.[key] ?? nuxtApp.payload.data?.[key],
+        getCachedData: getCachedPayload,
         dedupe: 'defer',
         deep: false,
         ...asyncDataOptions,
