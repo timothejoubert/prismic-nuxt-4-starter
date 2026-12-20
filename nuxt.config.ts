@@ -26,6 +26,8 @@ export default defineNuxtConfig({
     ],
     devtools: { enabled: true },
     app: {
+        // Fade between pages, see app/assets/scss/transitions/_fade.scss
+        pageTransition: { name: 'page', mode: 'out-in' },
         head: {
             link: [
                 { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
