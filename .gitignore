@@ -27,3 +27,6 @@ backup/
 !.env.example
 !.env.sample
 node_modules
+
+# Claude Code worktrees
+.claude/worktrees
