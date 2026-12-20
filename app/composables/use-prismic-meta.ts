@@ -26,7 +26,8 @@ export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocumen
 
     const title = computed(() => source.value?.title ? `${source.value.title} | ${site.name}` : site.name)
 
-    const description = computed(() => source.value?.description)
+    // Never empty: the site description stands in for a page without one
+    const description = computed(() => source.value?.description || site.description || undefined)
 
     const image = computed(() => {
         const prismicImage = getPrismicImage(source.value?.image)
