@@ -1,14 +1,17 @@
 <script lang="ts" setup>
 import { prismicDocumentType } from '~~/shared/prismic-schema'
 
-const { document } = await useFetchPage(prismicDocumentType.ARCHIVE_PAGE, { meta: { schemaOrgType: 'CollectionPage' } })
+const page = await useFetchPage(prismicDocumentType.ARCHIVE_PAGE)
 </script>
 
 <template>
-    <VPageWrapper>
+    <VPageWrapper
+        :page="page"
+        :meta="{ schemaOrgType: 'CollectionPage' }"
+    >
         <VArchivePage
-            v-if="document"
-            :document="document"
+            v-if="page.document"
+            :document="page.document"
         />
     </VPageWrapper>
 </template>

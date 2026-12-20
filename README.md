@@ -22,8 +22,9 @@ Scripts : `package.json`. `pnpm generate` produit le site statique dans
 - **Routes** : `shared/prismic-schema.ts` associe chaque type de document à
   une route ; tout le reste en dérive (client Prismic, redirections d'alias,
   routes de `prismic.config.json`).
-- **Pages** : une page fine par type routable dans `app/pages/`, qui délègue
-  le fetch à `useFetchPage` et la méta à `usePrismicMeta`.
+- **Pages** : une page fine par type routable dans `app/pages/`, qui récupère
+  son document avec `useFetchPage` et passe le résultat à `VPageWrapper`
+  (erreur, méta via `usePrismicMeta`, landmark `main`).
 - **Composants** : `app/components/`, à plat, préfixés `V`.
   Slices : `app/slices/`.
 - **Styles** : SCSS modules, tokens dans `app/assets/scss/`.

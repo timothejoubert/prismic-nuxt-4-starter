@@ -1,14 +1,17 @@
 <script lang="ts" setup>
 import { prismicDocumentType } from '~~/shared/prismic-schema'
 
-const { document } = await useFetchPage(prismicDocumentType.PROJECT_PAGE, { meta: { schemaOrgType: 'ItemPage' } })
+const page = await useFetchPage(prismicDocumentType.PROJECT_PAGE)
 </script>
 
 <template>
-    <VPageWrapper>
+    <VPageWrapper
+        :page="page"
+        :meta="{ schemaOrgType: 'ItemPage' }"
+    >
         <VProjectPage
-            v-if="document"
-            :document="document"
+            v-if="page.document"
+            :document="page.document"
         />
     </VPageWrapper>
 </template>
