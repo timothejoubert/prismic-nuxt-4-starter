@@ -146,6 +146,15 @@ export default defineNuxtConfig({
             },
         },
     },
+    hooks: {
+        // The crawler only follows links: a document listed in the sitemap but linked from no page is still
+        // reachable by its URL, so it must be generated too.
+        'nitro:config': async (nitroConfig) => {
+            const urls = await getPrismicSitemapUrls(repositoryName)
+            nitroConfig.prerender ??= {}
+            nitroConfig.prerender.routes = [...(nitroConfig.prerender.routes ?? []), ...urls.map(url => url.loc)]
+        },
+    },
     // https://eslint.nuxt.com/packages/module
     eslint: {
         config: {
