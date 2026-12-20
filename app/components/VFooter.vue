@@ -38,8 +38,8 @@ const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SET
 }
 
 .year {
-    margin: 0;
     display: inline-block;
+    margin: 0;
 }
 
 .credits {
