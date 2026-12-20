@@ -21,5 +21,6 @@
   "media.play_title": "Lire la vidéo : {title}",
   "media.copyright": "© {copyright}",
   "loop_carousel.pause": "Mettre en pause le défilement",
-  "loop_carousel.play": "Reprendre le défilement"
+  "loop_carousel.play": "Reprendre le défilement",
+  "preview.loading": "Chargement de la prévisualisation…"
 }
