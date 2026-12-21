@@ -40,7 +40,7 @@ onKeyStroke(['g', 'G'], (event) => {
 
 .item {
     min-height: 100%;
-    background-color: rgb(255, 0, 0, 10%);
+    background-color: rgb(255 0 0 / 10%);
     list-style: none;
 }
 </style>
