@@ -332,6 +332,7 @@ async function toggleBackground() {
 }
 
 .play {
+    z-index: 2;
     display: flex;
     padding: 12px;
     border: none;
