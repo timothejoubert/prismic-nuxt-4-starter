@@ -2,20 +2,20 @@
   "format": "page",
   "id": "home_page",
   "json": {
-    "Main": {
+    "En-tête": {
       "title": {
         "config": {
-          "label": "Title",
-          "placeholder": ""
+          "label": "Titre",
+          "placeholder": "Titre principal de la page"
         },
         "type": "Text"
       },
       "content": {
         "config": {
           "allowTargetBlank": true,
-          "label": "Content",
+          "label": "Introduction",
           "multi": "strong,em,hyperlink",
-          "placeholder": ""
+          "placeholder": "Affichée sous le titre"
         },
         "type": "StructuredText"
       },
@@ -25,24 +25,26 @@
             "image": {
               "config": {
                 "constraint": {},
-                "label": "image",
+                "label": "Image",
                 "thumbnails": []
               },
               "type": "Image"
             },
             "video_embed": {
               "config": {
-                "label": "video embed",
-                "placeholder": ""
+                "label": "Vidéo",
+                "placeholder": "Lien YouTube ou Vimeo"
               },
               "type": "Embed"
             }
           },
-          "label": "media",
+          "label": "Médias",
           "repeat": false
         },
         "type": "Group"
-      },
+      }
+    },
+    "Sections": {
       "slices": {
         "config": {
           "choices": {
@@ -67,35 +69,31 @@
         "type": "Slices"
       }
     },
-    "SEO & Metadata": {
+    "SEO": {
       "meta_title": {
         "config": {
-          "label": "Meta Title",
-          "placeholder": "A title of the page used for social media and search engines"
+          "label": "Titre Google",
+          "placeholder": "Affiché dans Google et l'onglet, suivi du nom du site. 45 caractères max"
         },
         "type": "Text"
       },
       "meta_description": {
         "config": {
-          "label": "Meta Description",
-          "placeholder": "A brief summary of the page"
+          "label": "Description Google",
+          "placeholder": "Résumé affiché dans Google et les partages, 150 caractères max"
         },
         "type": "Text"
       },
       "meta_image": {
         "config": {
-          "constraint": {
-            "height": 1260,
-            "width": 2400
-          },
-          "label": "Meta Image",
-          "thumbnails": []
+          "label": "Image de partage",
+          "placeholder": "1200 × 630 px. Vide : l'image de la page, sinon celle du site"
         },
         "type": "Image"
       }
     }
   },
-  "label": "Home page",
+  "label": "Accueil",
   "repeatable": false,
   "status": true
 }

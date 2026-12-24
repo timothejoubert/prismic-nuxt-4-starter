@@ -1,8 +1,12 @@
 <script lang="ts" setup>
 import { prismicDocumentType } from '~~/shared/prismic-schema'
+import { getFilledLinkToWeb } from '~/utils/prismic/field'
 import { SKIP_LINKS } from '~/constants/skip-links'
 
 const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SETTINGS)
+const creators = computed(() => (settings.value?.data?.creators ?? [])
+    .filter(({ name }) => name)
+    .map(({ name, link }) => ({ name, link: getFilledLinkToWeb(link) })))
 </script>
 
 <template>
@@ -15,17 +19,27 @@ const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SET
         <p :class="$style.year">
             © {{ new Date().getFullYear() }}
         </p>
-        <template
-            v-if="settings?.data?.credit"
+        <p
+            v-if="creators.length"
+            :class="$style.creators"
         >
-            <VPrismicLink
-                v-for="(credit, index) in settings?.data?.credit"
-                :key="credit.text ?? index"
-                :to="credit"
-                :class="$style.credits"
-                :label="credit.text ?? ''"
-            />
-        </template>
+            {{ $t('footer.creators') }}
+            <template
+                v-for="({ name, link }, index) in creators"
+                :key="index"
+            >
+                {{ index ? ',' : '' }}
+                <VPrismicLink
+                    v-if="link"
+                    :to="link"
+                >
+                    {{ name }}
+                </VPrismicLink>
+                <template v-else>
+                    {{ name }}
+                </template>
+            </template>
+        </p>
     </footer>
 </template>
 
@@ -42,7 +56,7 @@ const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SET
     margin: 0;
 }
 
-.credits {
+.creators {
     margin: 0;
 }
 </style>

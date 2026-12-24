@@ -32,6 +32,10 @@ then `node scripts/sync-prismic-routes.js` instead.
   (`shared/prismic-schema.ts`), never written by hand.
 - Media components (`VPrismicMedia`, `VPrismicImage`, `VPrismicVideo`):
   read `media-components.md` before using or changing them.
+- Structured data (JSON-LD) comes from Prismic: the site and who it presents
+  (`app/plugins/prismic-schema-org.ts`, from `settings`), each page
+  (`use-prismic-meta.ts`), each project (`use-prismic-project-schema-org.ts`).
+  A new fact gets a Prismic field, never a value in the code.
 - Prismic draft preview (`/preview`, `app/pages/preview.vue`): test a change
   on `pnpm generate` served locally, not only in `pnpm dev`. On a static page
   Nuxt restores the URL's query after hydration (see

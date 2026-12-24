@@ -2,18 +2,87 @@
   "format": "custom",
   "id": "settings",
   "json": {
-    "Main": {
-      "site_name": {
+    "Site": {
+      "site_description": {
         "config": {
-          "label": "Site name",
-          "placeholder": "Mon site"
+          "label": "Description du site",
+          "placeholder": "Utilisée par Google et les pages sans description"
+        },
+        "type": "Text"
+      }
+    },
+    "Identité": {
+      "owner_type": {
+        "config": {
+          "default_value": "Personne",
+          "label": "Le site présente",
+          "options": [
+            "Personne",
+            "Organisation"
+          ]
+        },
+        "type": "Select"
+      },
+      "owner_name": {
+        "config": {
+          "label": "Nom",
+          "placeholder": "Prénom et nom, ou nom de l'organisation"
         },
         "type": "Text"
       },
+      "owner_description": {
+        "config": {
+          "label": "Présentation",
+          "placeholder": "Une phrase : métier, spécialités, ville"
+        },
+        "type": "Text"
+      },
+      "owner_image": {
+        "config": {
+          "label": "Portrait ou logo",
+          "placeholder": "Transmis à Google, pas affiché sur le site"
+        },
+        "type": "Image"
+      },
+      "owner_job_title": {
+        "config": {
+          "label": "Métier",
+          "placeholder": "Pour une personne seulement"
+        },
+        "type": "Text"
+      },
+      "owner_city": {
+        "config": {
+          "label": "Ville"
+        },
+        "type": "Text"
+      },
+      "owner_country": {
+        "config": {
+          "label": "Pays",
+          "placeholder": "Code à deux lettres. Ex. FR"
+        },
+        "type": "Text"
+      },
+      "owner_skills": {
+        "config": {
+          "fields": {
+            "name": {
+              "config": {
+                "label": "Compétence"
+              },
+              "type": "Text"
+            }
+          },
+          "label": "Compétences"
+        },
+        "type": "Group"
+      }
+    },
+    "Contact et réseaux": {
       "email": {
         "config": {
-          "label": "Email",
-          "placeholder": ""
+          "label": "Email"
         },
         "type": "Text"
       },
@@ -22,21 +91,20 @@
           "fields": {
             "label": {
               "config": {
-                "label": "Label",
-                "placeholder": ""
+                "label": "Nom"
               },
               "type": "Text"
             },
             "external_url": {
               "config": {
-                "label": "External url",
-                "placeholder": ""
+                "label": "Adresse du profil",
+                "placeholder": "https://…"
               },
               "type": "Text"
             },
             "icon": {
               "config": {
-                "label": "Icon",
+                "label": "Icône",
                 "options": [
                   "instagram",
                   "facebook",
@@ -46,33 +114,50 @@
                   "behance",
                   "youtube",
                   "linkedin"
-                ],
-                "placeholder": ""
+                ]
               },
               "type": "Select"
             }
           },
-          "label": "Socials",
-          "repeat": true
+          "label": "Réseaux"
         },
         "type": "Group"
       }
     },
-    "credits": {
-      "credit": {
+    "Crédit du site": {
+      "creators": {
         "config": {
-          "allowTargetBlank": true,
-          "allowText": true,
-          "label": "Crédit",
-          "placeholder": "",
-          "repeat": true,
-          "select": null
+          "fields": {
+            "name": {
+              "config": {
+                "label": "Nom",
+                "placeholder": "Une ligne par personne"
+              },
+              "type": "Text"
+            },
+            "job_title": {
+              "config": {
+                "label": "Métier",
+                "placeholder": "Ex. Développement"
+              },
+              "type": "Text"
+            },
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "label": "Site",
+                "select": "web"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Créateurs du site"
         },
-        "type": "Link"
+        "type": "Group"
       }
     }
   },
-  "label": "settings",
+  "label": "Réglages du site",
   "repeatable": false,
   "status": true
 }

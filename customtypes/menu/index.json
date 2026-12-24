@@ -2,11 +2,11 @@
   "format": "custom",
   "id": "menu",
   "json": {
-    "Main": {
+    "Menu": {
       "title": {
         "config": {
-          "label": "Title",
-          "placeholder": ""
+          "label": "Titre",
+          "placeholder": "Pour s'y retrouver dans Prismic, pas affiché"
         },
         "type": "Text"
       },
@@ -14,7 +14,7 @@
         "config": {
           "allowTargetBlank": true,
           "allowText": true,
-          "label": "Links",
+          "label": "Liens",
           "placeholder": "",
           "repeat": true,
           "select": null

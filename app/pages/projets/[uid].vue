@@ -2,6 +2,8 @@
 import { prismicDocumentType } from '~~/shared/prismic-schema'
 
 const page = await useFetchPage(prismicDocumentType.PROJECT_PAGE)
+
+usePrismicProjectSchemaOrg(page.document)
 </script>
 
 <template>

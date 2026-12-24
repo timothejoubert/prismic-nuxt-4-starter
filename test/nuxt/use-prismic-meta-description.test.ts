@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { defineComponent } from 'vue'
+import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
+import { defineComponent, ref } from 'vue'
+
+mockNuxtImport('usePrismicFetchDocument', () => () => ({ data: ref({ data: { site_description: 'Site description' } }) }))
 
 async function readDescription(document: object) {
     let meta: ReturnType<typeof usePrismicMeta> | undefined
@@ -22,8 +24,6 @@ describe('usePrismicMeta description', () => {
     })
 
     it('falls back to the site description on a page without one', async () => {
-        useRuntimeConfig().public.site.description = 'Site description'
-
         expect(await readDescription(page({}))).toBe('Site description')
     })
 })

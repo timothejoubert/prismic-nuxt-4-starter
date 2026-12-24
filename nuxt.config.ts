@@ -59,8 +59,6 @@ export default defineNuxtConfig({
                 name: '',
                 url: '',
                 env: '',
-                /** Meta description of a page without one of its own */
-                description: '',
             },
         },
     },

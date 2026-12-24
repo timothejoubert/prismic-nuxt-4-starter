@@ -1,4 +1,4 @@
-import { isFilled, LinkType, type FilledLinkToMediaField, type LinkToMediaField } from '@prismicio/client'
+import { isFilled, LinkType, type FilledLinkToMediaField, type LinkField, type LinkToMediaField } from '@prismicio/client'
 
 // Low-level readers of Prismic field values, shared by image.ts, video.ts and embed.ts
 
@@ -22,6 +22,11 @@ export function getFilledLinkToMedia(field: unknown) {
     if (!isObject(field) || field.link_type !== LinkType.Media) return undefined
 
     return isFilled.linkToMedia(field as LinkToMediaField) ? field as FilledLinkToMediaField : undefined
+}
+
+/** A filled link to an external address, undefined otherwise. */
+export function getFilledLinkToWeb(field: LinkField | null | undefined) {
+    return isFilled.link(field) && field.link_type === LinkType.Web ? field : undefined
 }
 
 /** URL of a filled link to media field (any file kind), undefined otherwise. */

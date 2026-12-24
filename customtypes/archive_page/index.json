@@ -2,20 +2,20 @@
   "format": "page",
   "id": "archive_page",
   "json": {
-    "Main": {
+    "En-tête": {
       "title": {
         "config": {
-          "label": "Title",
-          "placeholder": ""
+          "label": "Titre",
+          "placeholder": "Titre principal de la page"
         },
         "type": "Text"
       },
       "content": {
         "config": {
           "allowTargetBlank": true,
-          "label": "Content",
+          "label": "Introduction",
           "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
-          "placeholder": ""
+          "placeholder": "Affichée sous le titre"
         },
         "type": "StructuredText"
       },
@@ -26,7 +26,9 @@
           "thumbnails": []
         },
         "type": "Image"
-      },
+      }
+    },
+    "Sections": {
       "slices": {
         "config": {
           "choices": {
@@ -42,35 +44,31 @@
         "type": "Slices"
       }
     },
-    "SEO & Metadata": {
+    "SEO": {
       "meta_title": {
         "config": {
-          "label": "Meta Title",
-          "placeholder": "A title of the page used for social media and search engines"
+          "label": "Titre Google",
+          "placeholder": "Affiché dans Google et l'onglet, suivi du nom du site. 45 caractères max"
         },
         "type": "Text"
       },
       "meta_description": {
         "config": {
-          "label": "Meta Description",
-          "placeholder": "A brief summary of the page"
+          "label": "Description Google",
+          "placeholder": "Résumé affiché dans Google et les partages, 150 caractères max"
         },
         "type": "Text"
       },
       "meta_image": {
         "config": {
-          "constraint": {
-            "height": 1260,
-            "width": 2400
-          },
-          "label": "Meta Image",
-          "thumbnails": []
+          "label": "Image de partage",
+          "placeholder": "1200 × 630 px. Vide : l'image de la page, sinon celle du site"
         },
         "type": "Image"
       }
     }
   },
-  "label": "Archive Page",
+  "label": "Archives",
   "repeatable": false,
   "status": true
 }

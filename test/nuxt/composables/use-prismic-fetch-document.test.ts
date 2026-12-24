@@ -30,11 +30,11 @@ describe('usePrismicFetchDocument', () => {
     })
 
     it('fetches a single type once whatever the route uid', async () => {
-        await fetchAt('/projets/alpha', prismicDocumentType.SETTINGS)
-        await fetchAt('/projets/beta', prismicDocumentType.SETTINGS)
+        await fetchAt('/projets/alpha', prismicDocumentType.MENU)
+        await fetchAt('/projets/beta', prismicDocumentType.MENU)
 
         expect(getSingle).toHaveBeenCalledTimes(1)
-        expect(useNuxtApp().payload.data).toHaveProperty('page-settings-single-document')
+        expect(useNuxtApp().payload.data).toHaveProperty('page-menu-single-document')
     })
 
     describe('on the preview page', () => {

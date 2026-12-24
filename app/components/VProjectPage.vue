@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { isFilled } from '@prismicio/client'
 import { components } from '~/slices'
 import type { ProjectPageDocument } from '~~/prismicio-types'
 import { prismicRouteByName } from '~~/shared/prismic-schema'
@@ -38,12 +39,19 @@ const IMAGE_SIZES = { xs: '100vw', lg: '80vw' }
             v-if="project.content"
             :content="project.content"
         />
+        <VProjectDetails :data="project" />
         <VText
             v-if="project.credits"
             :content="project.credits"
         />
+        <VPrismicVideo
+            v-if="isFilled.embed(project.video)"
+            :field="project.video"
+            :poster="project.image"
+            :sizes="IMAGE_SIZES"
+        />
         <VPrismicImage
-            v-if="project.image"
+            v-else-if="project.image"
             :field="project.image"
             :sizes="IMAGE_SIZES"
         />

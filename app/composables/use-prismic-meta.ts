@@ -6,6 +6,7 @@ import { ensureProtocol } from '~/utils/url'
 import { getSchemaOrgPrimaryImageId } from '~/utils/schema-org'
 import { getPrismicImage, resolvePrismicImage } from '~/utils/prismic/image'
 import { getPrismicMetaSource } from '#shared/prismic-meta'
+import { prismicDocumentType } from '~~/shared/prismic-schema'
 import { I18N_DEFAULT_LOCALE } from '~~/i18n/i18n'
 
 export interface PrismicMetaOptions {
@@ -22,12 +23,15 @@ export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocumen
     const generateImg = useImage()
     const route = useRoute()
 
+    // Already fetched by the schema.org plugin, read from the cache
+    const { data: settings } = usePrismicFetchDocument(prismicDocumentType.SETTINGS)
+
     const source = computed(() => doc.value ? getPrismicMetaSource(doc.value) : undefined)
 
     const title = computed(() => source.value?.title ? `${source.value.title} | ${site.name}` : site.name)
 
     // Never empty: the site description stands in for a page without one
-    const description = computed(() => source.value?.description || site.description || undefined)
+    const description = computed(() => source.value?.description || settings.value?.data?.site_description || undefined)
 
     const image = computed(() => {
         const prismicImage = getPrismicImage(source.value?.image)

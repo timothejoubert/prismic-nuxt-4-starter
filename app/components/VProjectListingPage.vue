@@ -1,6 +1,10 @@
 <script lang="ts" setup>
+import { joinURL } from 'ufo'
 import { components } from '~/slices'
 import type { ProjectListingPageDocument } from '~~/prismicio-types'
+import { getRoutePath } from '~~/shared/prismic-schema'
+import { getSchemaOrgProjectListId } from '~/utils/schema-org'
+import { ensureProtocol } from '~/utils/url'
 
 const props = defineProps<{
     document: ProjectListingPageDocument
@@ -8,6 +12,19 @@ const props = defineProps<{
 
 const page = computed(() => props.document.data)
 const { data: projects } = await usePrismicFetchProjects()
+
+const siteUrl = ensureProtocol(useRuntimeConfig().public.site.url)
+
+useSchemaOrg([{
+    '@type': 'ItemList',
+    '@id': getSchemaOrgProjectListId(siteUrl),
+    'itemListElement': projects.value?.map(({ uid, data }, index) => ({
+        '@type': 'ListItem',
+        'position': index + 1,
+        'name': data.title || uid,
+        'url': joinURL(siteUrl, getRoutePath('project', { uid })),
+    })),
+}])
 </script>
 
 <template>
