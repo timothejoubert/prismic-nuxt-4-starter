@@ -892,13 +892,15 @@ interface SettingsDocumentData {
 	 * - **Tab**: Identité
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	owner_skills: prismic.GroupField<Simplify<SettingsDocumentDataOwnerSkillsItem>>;/**
+	owner_skills: prismic.GroupField<Simplify<SettingsDocumentDataOwnerSkillsItem>>;
+	
+	/**
 	 * Email field in *Réglages du site*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: settings.email
-	 * - **Tab**: Contact et réseaux
+	 * - **Tab**: Identité
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	email: prismic.KeyTextField;
@@ -909,7 +911,7 @@ interface SettingsDocumentData {
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: settings.socials[]
-	 * - **Tab**: Contact et réseaux
+	 * - **Tab**: Identité
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	socials: prismic.GroupField<Simplify<SettingsDocumentDataSocialsItem>>;/**
